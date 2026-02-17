@@ -326,7 +326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfc3b724cce939b47b1d721355f4f530, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _3DSpd: 8
+  _3DSpd: 1
   _2DSpd: 6
   _acceleration: 8
   _brake: 5

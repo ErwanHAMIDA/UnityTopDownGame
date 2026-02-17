@@ -8,17 +8,17 @@ using UnityEngine.EventSystems;
 
 
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
+//#if UNITY_EDITOR
+//using UnityEditor;
+//#endif
 
 public class PauseMenuManager : MonoBehaviour
 {
-    #if UNITY_EDITOR
-    [Header("Scene Reference (editor only)")]
-    [Tooltip("Drag & Drop your scene here.")]
-    [SerializeField] private SceneAsset _menuScene;
-#endif
+//    #if UNITY_EDITOR
+//    [Header("Scene Reference (editor only)")]
+//    [Tooltip("Drag & Drop your scene here.")]
+//    [SerializeField] private SceneAsset _menuScene;
+//#endif
 
     private string sceneName;
 
@@ -149,20 +149,20 @@ public class PauseMenuManager : MonoBehaviour
 
     public void ExitLevel()
     {
-        if (string.IsNullOrEmpty(sceneName))
-        {
-            Debug.LogError($"[SceneLoader] Aucun nom de scène défini sur {gameObject.name}. Assure-toi d'avoir assigné une scène dans l'inspecteur.");
-            return;
-        }
+        //if (string.IsNullOrEmpty(sceneName))
+        //{
+        //    Debug.LogError($"[SceneLoader] Aucun nom de scène défini sur {gameObject.name}. Assure-toi d'avoir assigné une scène dans l'inspecteur.");
+        //    return;
+        //}
 
-        if (!Application.CanStreamedLevelBeLoaded(sceneName))
-        {
-            Debug.LogError($"[SceneLoader] La scène \"{sceneName}\" ne peut pas être chargée. Vérifie qu'elle est bien ajoutée dans File > Build Settings.");
-            return;
-        }
+        //if (!Application.CanStreamedLevelBeLoaded(sceneName))
+        //{
+        //    Debug.LogError($"[SceneLoader] La scène \"{sceneName}\" ne peut pas être chargée. Vérifie qu'elle est bien ajoutée dans File > Build Settings.");
+        //    return;
+        //}
 
         Time.timeScale = 1.0f;
-        SceneManager.LoadScene(sceneName);
+        SceneManager.LoadScene("MenuScene");
     }
 
     public void QuitMenu()
@@ -181,18 +181,18 @@ public class PauseMenuManager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(button);
     }
 
-#if UNITY_EDITOR
-    private void OnValidate()
-    {
-        if (_menuScene != null)
-        {
-            string path = AssetDatabase.GetAssetPath(_menuScene);
-            sceneName = Path.GetFileNameWithoutExtension(path);
-        }
-        else if (!EditorApplication.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode)
-        {
-            sceneName = string.Empty;
-        }
-    }
-#endif
+//#if UNITY_EDITOR
+//    private void OnValidate()
+//    {
+//        if (_menuScene != null)
+//        {
+//            string path = AssetDatabase.GetAssetPath(_menuScene);
+//            sceneName = Path.GetFileNameWithoutExtension(path);
+//        }
+//        else if (!EditorApplication.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode)
+//        {
+//            sceneName = string.Empty;
+//        }
+//    }
+//#endif
 }
